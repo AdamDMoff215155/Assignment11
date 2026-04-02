@@ -46,7 +46,7 @@ public:
     // TODO: Implement destructor, copy constructor, operator=
     // (Part A deliverable)
 
-    NodeList(const NodeList& other) : head(nullptr), count(0) 
+    NodeList(const NodeList& other) : head(nullptr), count(0) //Copy constructor
     {
         ListNode* curr = other.head;
         while (curr) 
@@ -56,7 +56,7 @@ public:
         }
     }
 
-    NodeList& operator = (const NodeList& other)
+    NodeList& operator = (const NodeList& other) // Copy assignment operator
     {
         if( this != &other)
         {
@@ -83,7 +83,7 @@ public:
     }
 
 
-    ~NodeList() 
+    ~NodeList() //Destructor
     {
         for (int i = 0; i < count; i++) 
         {
