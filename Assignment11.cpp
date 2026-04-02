@@ -46,6 +46,43 @@ public:
     // TODO: Implement destructor, copy constructor, operator=
     // (Part A deliverable)
 
+    NodeList(const NodeList& other) : head(nullptr), count(0) 
+    {
+        ListNode* curr = other.head;
+        while (curr) 
+        {
+            addNode(curr->id, curr->name);
+            curr = curr->next;
+        }
+    }
+
+    NodeList& operator = (const NodeList& other)
+    {
+        if( this != &other)
+        {
+           
+            while (head)
+            {
+                ListNode* temp = head;
+                head = head -> next;
+                delete temp;
+            }
+
+             head = nullptr;
+             count = 0;
+            
+
+            ListNode * curr = other.head;
+            while(curr)
+            {
+                addNode(curr->id, curr->name);
+                curr = curr->next;
+            }
+        }
+        return *this;
+    }
+
+
     ~NodeList() 
     {
         for (int i = 0; i < count; i++) 
