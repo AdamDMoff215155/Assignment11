@@ -32,4 +32,7 @@ public:
 
     // No destructor needed! No copy constructor needed!
     // unique_ptr handles all cleanup automatically.
+    //Handles automatically deleting nodes when SmartNodeList goes out of scoep
+    //Unique pointers can only have one ownwer which barrs double deleting
+    
 };
